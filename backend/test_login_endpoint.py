@@ -1,7 +1,8 @@
 #!/usr/bin/env python
 """Test the login endpoint."""
-import requests
 import json
+
+import requests
 
 BASE_URL = 'http://localhost:8000'
 
@@ -24,5 +25,5 @@ try:
     print(f"\nStatus Code: {response.status_code}")
     print(f"Response:\n{json.dumps(response.json(), indent=2)}")
     
-except Exception as e:
-    print(f"Error: {e}")
+except (requests.RequestException, ConnectionError) as e:
+    print(f"Error: {e!s}")

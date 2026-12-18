@@ -1,9 +1,11 @@
 from datetime import date
-from django.core.mail import send_mail
-from django.template.loader import render_to_string
+
 from django.conf import settings
-from .models import Notification
+from django.core.mail import send_mail
+
 from warranties.models import Warranty
+
+from .models import Notification
 
 
 def get_notification_message(notification_type, warranty):
@@ -146,8 +148,8 @@ def send_email_notification(notification):
         notification.email_sent = True
         notification.save()
         return True
-    except Exception as e:
-        print(f"Failed to send email to {notification.user.email}: {e}")
+    except (OSError, ConnectionError, RuntimeError) as e:
+        print(f"Failed to send email to {notification.user.email}: {e!s}")
         return False
 
 

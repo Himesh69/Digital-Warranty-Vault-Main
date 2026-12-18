@@ -22,7 +22,6 @@ export default function WarrantyList() {
             try {
                 const data = await warrantyService.getWarranties();
                 console.log('Fetched warranties:', data);
-                // Ensure data is an array
                 const warrantiesArray = Array.isArray(data) ? data : (data?.results || []);
                 setWarranties(warrantiesArray);
             } catch (error) {
@@ -54,10 +53,10 @@ export default function WarrantyList() {
         return (
             <div className="space-y-6">
                 <div>
-                    <h1 className="text-2xl font-bold text-gray-900">My Warranties</h1>
-                    <p className="text-gray-500">Manage all your stored documents.</p>
+                    <h1 className="text-2xl font-bold text-gray-900 dark:text-white">My Warranties</h1>
+                    <p className="text-gray-500 dark:text-gray-400">Manage all your stored documents.</p>
                 </div>
-                <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
+                <div className="bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 px-4 py-3 rounded-lg text-sm">
                     {error}
                 </div>
             </div>
@@ -68,8 +67,8 @@ export default function WarrantyList() {
         <div className="space-y-6 animate-in fade-in duration-500">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                    <h1 className="text-2xl font-bold text-gray-900">My Warranties</h1>
-                    <p className="text-gray-500">Manage all your stored documents.</p>
+                    <h1 className="text-2xl font-bold text-gray-900 dark:text-white">My Warranties</h1>
+                    <p className="text-gray-500 dark:text-gray-400">Manage all your stored documents.</p>
                 </div>
                 <div className="flex gap-2 w-full sm:w-auto">
                     <div className="relative flex-1 sm:w-64">
@@ -79,10 +78,10 @@ export default function WarrantyList() {
                             placeholder="Search products..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+                            className="w-full pl-9 pr-4 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 rounded-lg text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500"
                         />
                     </div>
-                    <button className="flex items-center px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50">
+                    <button className="flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700">
                         <Filter className="h-4 w-4 mr-2" />
                         Filter
                     </button>
@@ -96,10 +95,10 @@ export default function WarrantyList() {
                     ))}
                 </div>
             ) : (
-                <div className="text-center py-16 bg-white rounded-xl shadow-sm border border-gray-100">
-                    <ShieldCheck className="mx-auto h-16 w-16 text-gray-200" />
-                    <h3 className="mt-4 text-lg font-medium text-gray-900">No warranties found</h3>
-                    <p className="mt-2 text-gray-500 max-w-sm mx-auto">
+                <div className="text-center py-16 bg-white dark:bg-gray-950 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800">
+                    <ShieldCheck className="mx-auto h-16 w-16 text-gray-200 dark:text-gray-700" />
+                    <h3 className="mt-4 text-lg font-medium text-gray-900 dark:text-white">No warranties found</h3>
+                    <p className="mt-2 text-gray-500 dark:text-gray-400 max-w-sm mx-auto">
                         {searchTerm ? "Try adjusting your search terms." : "You haven't added any warranties yet."}
                     </p>
                 </div>

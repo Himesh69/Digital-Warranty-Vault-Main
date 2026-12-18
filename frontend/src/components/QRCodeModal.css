@@ -18,7 +18,7 @@
 }
 
 .qr-modal-content {
-    background: white;
+    background: var(--modal-bg, white);
     border-radius: 12px;
     padding: 0;
     max-width: 500px;
@@ -27,6 +27,7 @@
     overflow-y: auto;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
     animation: slideUp 0.3s ease-out;
+    border: 1px solid var(--modal-border, #e5e7eb);
 }
 
 @keyframes slideUp {
@@ -45,13 +46,13 @@
     justify-content: space-between;
     align-items: center;
     padding: 20px 24px;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--modal-border, #e5e7eb);
 }
 
 .qr-modal-header h2 {
     margin: 0;
     font-size: 1.5rem;
-    color: #03045e;
+    color: var(--text-primary, #03045e);
     font-weight: 600;
 }
 
@@ -59,7 +60,7 @@
     background: none;
     border: none;
     font-size: 2rem;
-    color: #6b7280;
+    color: var(--text-muted, #6b7280);
     cursor: pointer;
     padding: 0;
     width: 32px;
@@ -72,8 +73,8 @@
 }
 
 .qr-close-btn:hover {
-    background-color: #f3f4f6;
-    color: #03045e;
+    background-color: var(--hover-bg, #f3f4f6);
+    color: var(--text-primary, #03045e);
 }
 
 .qr-modal-body {
@@ -85,7 +86,7 @@
     justify-content: center;
     margin-bottom: 20px;
     padding: 20px;
-    background-color: #f9fafb;
+    background-color: var(--container-bg, #f9fafb);
     border-radius: 8px;
 }
 
@@ -93,14 +94,14 @@
     max-width: 300px;
     width: 100%;
     height: auto;
-    border: 4px solid white;
+    border: 4px solid var(--modal-bg, white);
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .qr-instruction {
     text-align: center;
-    color: #6b7280;
+    color: var(--text-muted, #6b7280);
     margin-bottom: 24px;
     font-size: 0.95rem;
 }
@@ -113,7 +114,7 @@
     display: block;
     margin-bottom: 8px;
     font-weight: 500;
-    color: #374151;
+    color: var(--text-secondary, #374151);
     font-size: 0.9rem;
 }
 
@@ -125,22 +126,22 @@
 .share-url-input {
     flex: 1;
     padding: 10px 12px;
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--input-border, #d1d5db);
     border-radius: 6px;
     font-size: 0.9rem;
-    color: #374151;
-    background-color: #f9fafb;
+    color: var(--text-primary, #374151);
+    background-color: var(--input-bg, #f9fafb);
 }
 
 .share-url-input:focus {
     outline: none;
-    border-color: #03045e;
-    background-color: white;
+    border-color: var(--primary-color, #03045e);
+    background-color: var(--modal-bg, white);
 }
 
 .copy-btn {
     padding: 10px 20px;
-    background-color: #03045e;
+    background-color: var(--primary-color, #03045e);
     color: white;
     border: none;
     border-radius: 6px;
@@ -158,7 +159,7 @@
 
 .qr-modal-footer {
     padding: 20px 24px;
-    border-top: 1px solid #e5e7eb;
+    border-top: 1px solid var(--modal-border, #e5e7eb);
     display: flex;
     gap: 12px;
     justify-content: flex-end;
@@ -183,8 +184,8 @@
 
 .close-btn {
     padding: 10px 24px;
-    background-color: #e5e7eb;
-    color: #374151;
+    background-color: var(--secondary-bg, #e5e7eb);
+    color: var(--text-secondary, #374151);
     border: none;
     border-radius: 6px;
     cursor: pointer;
@@ -193,30 +194,46 @@
 }
 
 .close-btn:hover {
-    background-color: #d1d5db;
+    background-color: var(--secondary-hover, #d1d5db);
+}
+
+/* Dark mode variables */
+.dark .qr-modal-content {
+    --modal-bg: #1f2937;
+    --modal-border: #374151;
+    --text-primary: #f9fafb;
+    --text-secondary: #e5e7eb;
+    --text-muted: #9ca3af;
+    --hover-bg: #374151;
+    --container-bg: #374151;
+    --input-border: #4b5563;
+    --input-bg: #374151;
+    --primary-color: #60a5fa;
+    --secondary-bg: #374151;
+    --secondary-hover: #4b5563;
 }
 
 @media (max-width: 640px) {
     .qr-modal-content {
         width: 95%;
     }
-    
+
     .qr-modal-header h2 {
         font-size: 1.25rem;
     }
-    
+
     .share-url-input-group {
         flex-direction: column;
     }
-    
+
     .copy-btn {
         width: 100%;
     }
-    
+
     .qr-modal-footer {
         flex-direction: column;
     }
-    
+
     .download-btn,
     .close-btn {
         width: 100%;

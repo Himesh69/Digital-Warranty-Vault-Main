@@ -1,7 +1,8 @@
 #!/usr/bin/env python
 """Test the actual frontend login flow."""
-import requests
 import json
+
+import requests
 
 BASE_URL = 'http://localhost:8000'
 

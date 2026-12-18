@@ -2,7 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import Card from '../components/Card';
 import { Badge } from '../components/Badge';
-import { ShieldCheck, AlertTriangle, CheckCircle, XCircle, Clock, Trash2, Pencil, QrCode } from 'lucide-react';
+import {
+  ShieldCheck, AlertTriangle, CheckCircle, XCircle, Clock, Trash2, Pencil, QrCode,
+  Laptop, Smartphone, Headphones, Monitor, Keyboard, Mouse, Home, Camera, Watch, Package
+} from 'lucide-react';
 import { format, parseISO } from 'date-fns';
 import warrantyService from '../services/warrantyService';
 import QRCode from 'qrcode';
@@ -68,21 +71,21 @@ export default function Dashboard() {
     return (
         <div className="space-y-8 animate-in fade-in duration-500">
             <div>
-                <h1 className="text-2xl font-bold text-gray-900">Dashboard Overview</h1>
-                <p className="text-gray-500">Welcome back! Here's the status of your product warranties.</p>
+                <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Dashboard Overview</h1>
+                <p className="text-gray-500 dark:text-gray-400">Welcome back! Here's the status of your product warranties.</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <StatsCard title="Total Warranties" value={stats.total} icon={ShieldCheck} color="text-primary-600" bg="bg-primary-50" border="border-primary-100" />
-                <StatsCard title="Active" value={stats.active} icon={CheckCircle} color="text-green-600" bg="bg-green-50" border="border-green-100" />
-                <StatsCard title="Expiring Soon" value={stats.expiringSoon} icon={AlertTriangle} color="text-yellow-600" bg="bg-yellow-50" border="border-yellow-100" />
-                <StatsCard title="Expired" value={stats.expired} icon={XCircle} color="text-red-600" bg="bg-red-50" border="border-red-100" />
+                <StatsCard title="Total Warranties" value={stats.total} icon={ShieldCheck} color="text-primary-600 dark:text-primary-400" bg="bg-primary-50 dark:bg-primary-900/30" border="border-primary-100 dark:border-primary-900" />
+                <StatsCard title="Active" value={stats.active} icon={CheckCircle} color="text-green-600 dark:text-green-400" bg="bg-green-50 dark:bg-green-900/30" border="border-green-100 dark:border-green-900" />
+                <StatsCard title="Expiring Soon" value={stats.expiringSoon} icon={AlertTriangle} color="text-yellow-600 dark:text-yellow-400" bg="bg-yellow-50 dark:bg-yellow-900/30" border="border-yellow-100 dark:border-yellow-900" />
+                <StatsCard title="Expired" value={stats.expired} icon={XCircle} color="text-red-600 dark:text-red-400" bg="bg-red-50 dark:bg-red-900/30" border="border-red-100 dark:border-red-900" />
             </div>
 
             <div>
                 <div className="flex items-center justify-between mb-4">
-                    <h2 className="text-lg font-semibold text-gray-900">Recent Warranties</h2>
-                    <a href="/dashboard/warranties" className="text-sm font-medium text-primary-600 hover:text-primary-700">View All</a>
+                    <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Recent Warranties</h2>
+                    <a href="/dashboard/warranties" className="text-sm font-medium text-primary-600 hover:text-primary-700 dark:hover:text-primary-400">View All</a>
                 </div>
                 {warranties.length > 0 ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -91,10 +94,10 @@ export default function Dashboard() {
                         ))}
                     </div>
                 ) : (
-                    <div className="text-center py-12 bg-white rounded-xl shadow-sm border border-gray-100">
-                        <ShieldCheck className="mx-auto h-12 w-12 text-gray-300" />
-                        <h3 className="mt-2 text-sm font-medium text-gray-900">No warranties yet</h3>
-                        <p className="mt-1 text-sm text-gray-500">Get started by adding your first warranty.</p>
+                    <div className="text-center py-12 bg-white dark:bg-gray-950 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800">
+                        <ShieldCheck className="mx-auto h-12 w-12 text-gray-300 dark:text-gray-600" />
+                        <h3 className="mt-2 text-sm font-medium text-gray-900 dark:text-white">No warranties yet</h3>
+                        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">Get started by adding your first warranty.</p>
                     </div>
                 )}
             </div>
@@ -109,8 +112,8 @@ function StatsCard({ title, value, icon: Icon, color, bg, border }) {
                 <Icon className="h-6 w-6" />
             </div>
             <div>
-                <p className="text-sm font-medium text-gray-500">{title}</p>
-                <p className="text-3xl font-bold text-gray-900 tracking-tight">{value}</p>
+                <p className="text-sm font-medium text-gray-500 dark:text-gray-400">{title}</p>
+                <p className="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">{value}</p>
             </div>
         </Card>
     )
@@ -235,18 +238,18 @@ export function WarrantyCard({ warranty, onDelete }) {
             return 'bg-green-500';
         };
 
-        // Determine icon based on category
+        // Determine icon component based on category
         const getCategoryIcon = (category) => {
             const cat = category?.toLowerCase() || '';
-            if (cat.includes('laptop') || cat.includes('computer')) return '💻';
-            if (cat.includes('phone') || cat.includes('mobile')) return '📱';
-            if (cat.includes('headphone') || cat.includes('audio')) return '🎧';
-            if (cat.includes('monitor') || cat.includes('screen')) return '🖥️';
-            if (cat.includes('keyboard') || cat.includes('mouse')) return '⌨️';
-            if (cat.includes('home') || cat.includes('appliance')) return '🏠';
-            if (cat.includes('camera')) return '📷';
-            if (cat.includes('watch')) return '⌚';
-            return '📦';
+            if (cat.includes('laptop') || cat.includes('computer')) return Laptop;
+            if (cat.includes('phone') || cat.includes('mobile')) return Smartphone;
+            if (cat.includes('headphone') || cat.includes('audio')) return Headphones;
+            if (cat.includes('monitor') || cat.includes('screen')) return Monitor;
+            if (cat.includes('keyboard') || cat.includes('mouse')) return Keyboard;
+            if (cat.includes('home') || cat.includes('appliance')) return Home;
+            if (cat.includes('camera')) return Camera;
+            if (cat.includes('watch')) return Watch;
+            return Package;
         };
 
         // Get category image URL
@@ -263,21 +266,20 @@ export function WarrantyCard({ warranty, onDelete }) {
         };
 
         return (
-            <Card className="flex flex-col h-full hover:shadow-lg transition-all duration-300 group cursor-pointer border-t-4 border-t-transparent hover:border-t-primary-500">
+            <Card className="flex flex-col h-full hover:shadow-lg transition-all duration-300 group cursor-pointer border-t-4 border-t-transparent hover:border-t-primary-500 bg-white dark:bg-gray-950">
                 <div className="flex justify-between items-start mb-4">
-                    <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-gray-100 group-hover:bg-primary-50 transition-colors flex-shrink-0">
+                    <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800 group-hover:bg-primary-50 dark:group-hover:bg-primary-900/30 transition-colors flex-shrink-0">
                         <img
                             src={getCategoryImage(warranty.category)}
                             alt={warranty.category}
                             className="w-full h-full object-cover"
                             onError={(e) => {
-                                // Fallback to emoji if image fails to load
                                 e.target.style.display = 'none';
                                 e.target.nextSibling.style.display = 'flex';
                             }}
                         />
-                        <div className="absolute inset-0 hidden items-center justify-center text-2xl">
-                            {getCategoryIcon(warranty.category)}
+                        <div className="absolute inset-0 hidden items-center justify-center text-primary-600 dark:text-primary-400">
+                            {React.createElement(getCategoryIcon(warranty.category), { className: "h-8 w-8" })}
                         </div>
                     </div>
                     <div className="flex items-center gap-2">
@@ -287,7 +289,7 @@ export function WarrantyCard({ warranty, onDelete }) {
                                 e.stopPropagation();
                                 handleGenerateQR(e);
                             }}
-                            className="p-2 rounded-lg text-gray-500 hover:text-purple-600 hover:bg-purple-50 transition-colors"
+                            className="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-900/30 transition-colors"
                             title="Generate QR Code"
                         >
                             <QrCode className="h-5 w-5" />
@@ -297,7 +299,7 @@ export function WarrantyCard({ warranty, onDelete }) {
                                 e.stopPropagation();
                                 handleEdit();
                             }}
-                            className="p-2 rounded-lg text-gray-500 hover:text-blue-600 hover:bg-blue-50 transition-colors"
+                            className="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors"
                             title="Edit warranty"
                         >
                             <Pencil className="h-5 w-5" />
@@ -308,7 +310,7 @@ export function WarrantyCard({ warranty, onDelete }) {
                                 handleDelete();
                             }}
                             disabled={isDeleting}
-                            className="p-2 rounded-lg text-gray-500 hover:text-red-600 hover:bg-red-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                             title="Delete warranty"
                         >
                             <Trash2 className="h-5 w-5" />
@@ -317,20 +319,20 @@ export function WarrantyCard({ warranty, onDelete }) {
                 </div>
 
                 <div className="mb-4 flex-1">
-                    <h3 className="font-bold text-gray-900 text-lg mb-1 group-hover:text-primary-600 transition-colors">{warranty.product_name}</h3>
-                    <p className="text-sm text-gray-500 font-medium">{warranty.brand} • {warranty.category}</p>
+                    <h3 className="font-bold text-gray-900 dark:text-white text-lg mb-1 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">{warranty.product_name}</h3>
+                    <p className="text-sm text-gray-500 dark:text-gray-400 font-medium">{warranty.brand} • {warranty.category}</p>
                 </div>
 
-                <div className="space-y-3 pt-4 border-t border-gray-100">
+                <div className="space-y-3 pt-4 border-t border-gray-100 dark:border-gray-800">
                     <div className="flex justify-between text-sm">
-                        <span className="text-gray-500">Purchased</span>
-                        <span className="font-medium text-gray-900">
+                        <span className="text-gray-500 dark:text-gray-400">Purchased</span>
+                        <span className="font-medium text-gray-900 dark:text-white">
                             {purchaseDate ? format(purchaseDate, 'MMM d, yyyy') : 'N/A'}
                         </span>
                     </div>
                     <div className="flex justify-between text-sm">
-                        <span className="text-gray-500 flex items-center gap-1"><Clock className="h-3 w-3" /> Expires</span>
-                        <span className={`font-medium ${warranty.status === 'Expired' ? 'text-red-600' : 'text-gray-900'}`}>
+                        <span className="text-gray-500 dark:text-gray-400 flex items-center gap-1"><Clock className="h-3 w-3" /> Expires</span>
+                        <span className={`font-medium ${warranty.status === 'Expired' ? 'text-red-600 dark:text-red-400' : 'text-gray-900 dark:text-white'}`}>
                             {expiryDate ? format(expiryDate, 'MMM d, yyyy') : 'Calculated automatically'}
                         </span>
                     </div>
@@ -338,15 +340,15 @@ export function WarrantyCard({ warranty, onDelete }) {
                     {/* Warranty Progress Bar */}
                     <div className="space-y-1.5">
                         <div className="flex justify-between items-center text-xs">
-                            <span className="text-gray-500 font-medium">Warranty Progress</span>
-                            <span className={`font-semibold ${warranty.status === 'Expired' ? 'text-red-600' :
-                                warranty.status === 'Expiring Soon' ? 'text-yellow-600' :
-                                    'text-green-600'
+                            <span className="text-gray-500 dark:text-gray-400 font-medium">Warranty Progress</span>
+                            <span className={`font-semibold ${warranty.status === 'Expired' ? 'text-red-600 dark:text-red-400' :
+                                warranty.status === 'Expiring Soon' ? 'text-yellow-600 dark:text-yellow-400' :
+                                    'text-green-600 dark:text-green-400'
                                 }`}>
                                 {daysRemaining > 0 ? `${daysRemaining} days left` : 'Expired'}
                             </span>
                         </div>
-                        <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+                        <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 overflow-hidden">
                             <div
                                 className={`h-full ${getProgressColor()} transition-all duration-500 ease-out rounded-full`}
                                 style={{
@@ -355,9 +357,9 @@ export function WarrantyCard({ warranty, onDelete }) {
                                 }}
                             />
                         </div>
-                        <div className="flex justify-between items-center text-xs text-gray-400">
+                        <div className="flex justify-between items-center text-xs text-gray-400 dark:text-gray-500">
                             <span>{purchaseDate ? format(purchaseDate, 'MMM yyyy') : ''}</span>
-                            <span className="text-gray-500">{progress}%</span>
+                            <span className="text-gray-500 dark:text-gray-400">{progress}%</span>
                             <span>{expiryDate ? format(expiryDate, 'MMM yyyy') : ''}</span>
                         </div>
                     </div>
@@ -376,8 +378,8 @@ export function WarrantyCard({ warranty, onDelete }) {
     } catch (error) {
         console.error('Error rendering WarrantyCard:', error, warranty);
         return (
-            <Card className="flex flex-col h-full bg-red-50 border-red-200">
-                <div className="text-red-700 text-sm p-4">
+            <Card className="flex flex-col h-full bg-red-50 dark:bg-red-900/30 border-red-200 dark:border-red-900">
+                <div className="text-red-700 dark:text-red-300 text-sm p-4">
                     <p className="font-medium">Error loading warranty</p>
                     <p className="text-xs mt-1">{error.message}</p>
                 </div>

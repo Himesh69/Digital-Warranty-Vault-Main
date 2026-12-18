@@ -2,6 +2,7 @@
 """Test authentication setup."""
 import os
 import sys
+
 import django
 
 # Setup Django
@@ -10,6 +11,7 @@ os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'warranty_vault.settings')
 django.setup()
 
 from django.contrib.auth import authenticate
+
 from users.models import User
 
 # Check if test user exists
@@ -33,15 +35,15 @@ print(f"  Password hash: {user.password[:50]}...")
 # Try to authenticate
 authenticated_user = authenticate(username=test_email, password=test_password)
 if authenticated_user:
-    print(f"✓ Authentication SUCCESSFUL!")
+    print("✓ Authentication SUCCESSFUL!")
     print(f"  Authenticated as: {authenticated_user.email}")
 else:
-    print(f"✗ Authentication FAILED!")
+    print("✗ Authentication FAILED!")
     
     # Debug: Check if user exists
     user_check = User.objects.filter(email=test_email).first()
     if user_check:
-        print(f"  User exists in database")
+        print("  User exists in database")
         print(f"  Password check result: {user_check.check_password(test_password)}")
     else:
-        print(f"  User does NOT exist in database")
+        print("  User does NOT exist in database")

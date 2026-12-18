@@ -1,8 +1,9 @@
 #!/usr/bin/env python
 """Test the registration endpoint."""
-import requests
 import json
 import random
+
+import requests
 
 BASE_URL = 'http://localhost:8000'
 
@@ -30,7 +31,7 @@ try:
     
     if response.status_code == 201:
         # Now try to login with the registered user
-        print(f"\n\n--- Testing Login ---")
+        print("\n\n--- Testing Login ---")
         login_data = {
             'email': test_email,
             'password': 'testpass123'
@@ -45,5 +46,5 @@ try:
         print(f"Login Status Code: {login_response.status_code}")
         print(f"Login Response:\n{json.dumps(login_response.json(), indent=2)}")
     
-except Exception as e:
-    print(f"Error: {e}")
+except (requests.RequestException, ConnectionError) as e:
+    print(f"Error: {e!s}")

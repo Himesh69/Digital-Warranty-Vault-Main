@@ -6,7 +6,7 @@
 
 @layer base {
     body {
-        @apply font-sans bg-gray-50 text-slate-900 antialiased;
+        @apply font-sans bg-gray-50 dark:bg-gray-900 text-slate-900 dark:text-slate-100 antialiased;
     }
 }
 
@@ -16,18 +16,18 @@
     }
 
     .btn-primary {
-        @apply bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500 shadow-sm hover:shadow-md;
+        @apply bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500 shadow-sm hover:shadow-md dark:hover:bg-primary-500;
     }
 
     .btn-secondary {
-        @apply bg-white text-gray-700 border border-gray-300 hover:bg-gray-50 focus:ring-gray-400;
+        @apply bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 focus:ring-gray-400;
     }
 
     .input-field {
-        @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all;
+        @apply w-full px-4 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500;
     }
 
     .card {
-        @apply bg-white rounded-xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition-shadow duration-200;
+        @apply bg-white dark:bg-gray-950 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 p-6 hover:shadow-md transition-shadow duration-200;
     }
 }

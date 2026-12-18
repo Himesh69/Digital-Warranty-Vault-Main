@@ -1,4 +1,5 @@
 from rest_framework import serializers
+
 from .models import Notification
 
 
@@ -21,8 +22,9 @@ class NotificationSerializer(serializers.ModelSerializer):
     
     def get_time_ago(self, obj):
         """Get human-readable time ago."""
-        from django.utils import timezone
         from datetime import timedelta
+
+        from django.utils import timezone
         
         now = timezone.now()
         diff = now - obj.created_at

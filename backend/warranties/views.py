@@ -1,15 +1,16 @@
-from rest_framework import viewsets, status, parsers, permissions
-from rest_framework.decorators import action, api_view, permission_classes
-from rest_framework.response import Response
-from rest_framework.permissions import IsAuthenticated, AllowAny
-from django.db.models import Count, Q
 from datetime import date, timedelta
+
+from rest_framework import parsers, permissions, status, viewsets
+from rest_framework.decorators import action, api_view, permission_classes
+from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.response import Response
+
 from .models import Warranty
 from .serializers import (
-    WarrantySerializer,
-    WarrantyListSerializer,
+    PublicWarrantySerializer,
     WarrantyCreateSerializer,
-    PublicWarrantySerializer
+    WarrantyListSerializer,
+    WarrantySerializer,
 )
 
 
@@ -87,9 +88,10 @@ class WarrantyViewSet(viewsets.ModelViewSet):
     @action(detail=False, methods=['post'], parser_classes=[parsers.MultiPartParser, parsers.FormParser])
     def scan_receipt(self, request):
         """Scan uploaded receipt and extract warranty information using OCR."""
-        from .ocr_service import ReceiptOCRService
         import os
         import tempfile
+
+        from .ocr_service import ReceiptOCRService
         
         if 'file' not in request.FILES:
             return Response({'error': 'No file uploaded'}, status=status.HTTP_400_BAD_REQUEST)
@@ -129,11 +131,11 @@ class WarrantyViewSet(viewsets.ModelViewSet):
                     'data': {}
                 }, status=status.HTTP_400_BAD_REQUEST)
                 
-        except Exception as e:
+        except (OSError, ValueError, RuntimeError) as e:
             if 'temp_file_path' in locals() and os.path.exists(temp_file_path):
                 os.unlink(temp_file_path)
             return Response(
-                {'error': f'Failed to process receipt: {str(e)}'},
+                {'error': f'Failed to process receipt: {e!s}'},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )
 
@@ -161,10 +163,10 @@ def check_expiry_cron(request):
             'status': 'success',
             'message': 'Warranty expiry check completed successfully'
         })
-    except Exception as e:
+    except (RuntimeError, ValueError) as e:
         return Response({
             'status': 'error',
-            'message': f'Failed to run expiry check: {str(e)}'
+            'message': f'Failed to run expiry check: {e!s}'
         }, status=500)
 
 

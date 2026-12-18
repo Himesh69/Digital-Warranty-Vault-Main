@@ -1,4 +1,5 @@
 from django.core.management.base import BaseCommand
+
 from notifications.services import check_warranties_and_notify
 
 

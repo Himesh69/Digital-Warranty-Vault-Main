@@ -2,12 +2,12 @@
 Django settings for warranty_vault project.
 """
 
-from pathlib import Path
-from datetime import timedelta
 import os
-from decouple import config, Csv
+from datetime import timedelta
+from pathlib import Path
+
 import dj_database_url
-# import pytesseract  # Removed - OCR feature disabled
+from decouple import Csv, config
 
 # Build paths inside the project
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -19,6 +19,19 @@ SECRET_KEY = config('SECRET_KEY', default='django-insecure-your-secret-key-here-
 DEBUG = config('DEBUG', default=True, cast=bool)
 
 ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost,127.0.0.1', cast=Csv())
+
+# Auto-detect WSL IP and add to ALLOWED_HOSTS for local network access
+if DEBUG:
+    import socket
+    try:
+        # Get the WSL IP (eth0 interface)
+        hostname = socket.gethostname()
+        local_ips = socket.gethostbyname_ex(hostname)[2]
+        for ip in local_ips:
+            if ip not in ALLOWED_HOSTS and not ip.startswith('127.'):
+                ALLOWED_HOSTS.append(ip)
+    except Exception:
+        pass
 
 # Railway-specific configuration
 if 'RAILWAY_ENVIRONMENT' in os.environ:
@@ -91,17 +104,35 @@ if DATABASE_URL:
         'default': dj_database_url.parse(DATABASE_URL)
     }
 else:
-    # Local development: Use individual settings
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.postgresql',
-            'NAME': config('DB_NAME', default='warranty_vault'),
-            'USER': config('DB_USER', default='warranty_user'),
-            'PASSWORD': config('DB_PASSWORD', default='1234'),
-            'HOST': config('DB_HOST', default='localhost'),
-            'PORT': config('DB_PORT', default='5432'),
+    # Local development: Try PostgreSQL, fallback to SQLite
+    import socket
+    def check_postgres(host='localhost', port=5432, timeout=2):
+        try:
+            sock = socket.create_connection((host, port), timeout=timeout)
+            sock.close()
+            return True
+        except Exception:
+            return False
+
+    if check_postgres():
+        DATABASES = {
+            'default': {
+                'ENGINE': 'django.db.backends.postgresql',
+                'NAME': config('DB_NAME', default='warranty_vault'),
+                'USER': config('DB_USER', default='warranty_user'),
+                'PASSWORD': config('DB_PASSWORD', default='1234'),
+                'HOST': config('DB_HOST', default='localhost'),
+                'PORT': config('DB_PORT', default='5432'),
+            }
         }
-    }
+    else:
+        # Fallback to SQLite for local development without PostgreSQL
+        DATABASES = {
+            'default': {
+                'ENGINE': 'django.db.backends.sqlite3',
+                'NAME': BASE_DIR / 'db.sqlite3',
+            }
+        }
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [
@@ -178,18 +209,9 @@ else:
 
 CORS_ALLOW_CREDENTIALS = True
 
-# Tesseract OCR Configuration (local development only)
-# Note: Tesseract is NOT available on Render free tier
-TESSERACT_CMD = config('TESSERACT_CMD', default='')
-# OCR feature disabled - pytesseract removed
-# if TESSERACT_CMD and os.path.exists(TESSERACT_CMD):
-#     pytesseract.pytesseract.tesseract_cmd = TESSERACT_CMD
-
-# Set Poppler path for PDF processing (local development only)
-POPPLER_PATH = config('POPPLER_PATH', default='')
-
-# Cloud OCR Configuration (for production deployment)
-USE_CLOUD_OCR = config('USE_CLOUD_OCR', default=False, cast=bool)
+# Cloud OCR Configuration (OCR.space API - lightweight, no system deps)
+# Get free API key at https://ocr.space/ocrapi
+USE_CLOUD_OCR = config('USE_CLOUD_OCR', default=True, cast=bool)
 OCR_API_KEY = config('OCR_API_KEY', default='')
 
 # Email Configuration

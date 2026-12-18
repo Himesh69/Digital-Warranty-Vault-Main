@@ -137,7 +137,7 @@ export default function AddWarranty() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-2">
-                            <label className="text-sm font-medium text-gray-700">
+                            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
                                 Product Name
                             </label>
                             <Input
@@ -149,7 +149,7 @@ export default function AddWarranty() {
                             />
                         </div>
                         <div className="space-y-2">
-                            <label className="text-sm font-medium text-gray-700">
+                            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
                                 Brand / Manufacturer
                             </label>
                             <Input
@@ -162,7 +162,7 @@ export default function AddWarranty() {
                         </div>
 
                         <div className="space-y-2">
-                            <label className="text-sm font-medium text-gray-700">
+                            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
                                 Purchase Date
                             </label>
                             <Input
@@ -175,7 +175,7 @@ export default function AddWarranty() {
                             />
                         </div>
                         <div className="space-y-2">
-                            <label className="text-sm font-medium text-gray-700">
+                            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
                                 Warranty Period
                             </label>
                             <div className="flex gap-2 items-stretch">
@@ -189,24 +189,24 @@ export default function AddWarranty() {
                                     autoComplete="off"
                                     required
                                 />
-                                <div className="flex rounded-lg border border-gray-300 bg-white shadow-sm flex-shrink-0">
+                                <div className="flex rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 shadow-sm flex-shrink-0">
                                     <button
                                         type="button"
                                         onClick={() => handleUnitChange('months')}
                                         className={`px-6 py-2 text-sm font-medium transition-all duration-200 min-w-[90px] rounded-l-lg ${formData.warrantyPeriodUnit === 'months'
                                             ? 'bg-primary-600 text-white shadow-inner'
-                                            : 'bg-white text-gray-700 hover:bg-gray-50'
+                                            : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
                                             }`}
                                     >
                                         Months
                                     </button>
-                                    <div className="w-px bg-gray-300"></div>
+                                    <div className="w-px bg-gray-300 dark:bg-gray-600"></div>
                                     <button
                                         type="button"
                                         onClick={() => handleUnitChange('days')}
                                         className={`px-6 py-2 text-sm font-medium transition-all duration-200 min-w-[90px] rounded-r-lg ${formData.warrantyPeriodUnit === 'days'
                                             ? 'bg-primary-600 text-white shadow-inner'
-                                            : 'bg-white text-gray-700 hover:bg-gray-50'
+                                            : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
                                             }`}
                                     >
                                         Days
@@ -217,12 +217,12 @@ export default function AddWarranty() {
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-sm font-medium text-gray-700">
+                        <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
                             Category
                         </label>
                         <select
                             name="category"
-                            className="flex h-10 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            className="flex h-10 w-full rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                             onChange={handleChange}
                             value={formData.category}
                             required
@@ -238,10 +238,10 @@ export default function AddWarranty() {
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-sm font-medium text-gray-700">Receipt / Warranty Document (Optional)</label>
+                        <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Receipt / Warranty Document (Optional)</label>
                         <FileUploadZone onFileSelect={handleFileSelect} />
                         {uploadedFile && (
-                            <p className="text-sm text-green-600 flex items-center gap-2">
+                            <p className="text-sm text-green-600 dark:text-green-400 flex items-center gap-2">
                                 <Upload className="h-4 w-4" />
                                 File selected: {uploadedFile.name}
                             </p>
@@ -249,11 +249,11 @@ export default function AddWarranty() {
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-sm font-medium text-gray-700">Notes (Optional)</label>
+                        <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Notes (Optional)</label>
                         <textarea
                             name="notes"
                             placeholder="Additional details..."
-                            className="flex min-h-[80px] w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            className="flex min-h-[80px] w-full rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                             value={formData.notes}
                             onChange={handleChange}
                         />

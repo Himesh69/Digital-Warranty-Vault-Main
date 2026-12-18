@@ -1,7 +1,8 @@
-from django.urls import path, include
+from django.urls import include, path
 from rest_framework.routers import DefaultRouter
+
 from . import views
-from .views import WarrantyViewSet, PublicWarrantyView
+from .views import PublicWarrantyView, WarrantyViewSet
 
 router = DefaultRouter()
 router.register(r'warranties', WarrantyViewSet, basename='warranty')

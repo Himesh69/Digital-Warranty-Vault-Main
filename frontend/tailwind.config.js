@@ -5,6 +5,7 @@ export default {
         "./*.{js,jsx}",
         "./src/**/*.{js,jsx}",
     ],
+    darkMode: 'class',
     theme: {
         extend: {
             colors: {

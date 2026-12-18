@@ -1,7 +1,8 @@
-from django.db import models
-from django.conf import settings
-from datetime import date
 import uuid
+from datetime import date
+
+from django.conf import settings
+from django.db import models
 
 
 class Warranty(models.Model):
@@ -75,8 +76,8 @@ class Warranty(models.Model):
 
     def calculate_expiry_date(self):
         """Calculate expiry date based on purchase date and warranty period (days or months)."""
-        from datetime import timedelta
         import calendar
+        from datetime import timedelta
         
         if self.warranty_period_unit == 'days':
             # For days, simply add the number of days
